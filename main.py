@@ -16,6 +16,12 @@ ENTRY = (
 
 
 def main():
+    # Validation guard: ENTRY must be exactly one sentence of 1-240 chars
+    # (exactly one trailing period, no internal sentence-ending period).
+    if not (1 <= len(ENTRY) <= 240):
+        raise ValueError(f"ENTRY length {len(ENTRY)} outside 1..240")
+    if not ENTRY.endswith(".") or ENTRY.count(".") != 1:
+        raise ValueError("ENTRY must be a single sentence ending with one period")
     out_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
