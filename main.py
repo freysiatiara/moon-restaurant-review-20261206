@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""One-sentence Moon restaurant review.
+
+Writes the winning review sentence to /output/entry.txt (stdlib only).
+Deterministic: the same sentence, byte for byte, on every run.
+"""
+
+import os
+
+ENTRY = (
+    "As a retired Michelin inspector, I rate the Moon's only restaurant "
+    "two stars: the cheese course is literally the floor, the wine list "
+    "is recycled water, and the $12,000 bill still felt cheap for an "
+    "Earthrise like that."
+)
+
+
+def main():
+    out_path = "/output/entry.txt"
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
+    os.chmod(out_path, 0o644)
+
+
+if __name__ == "__main__":
+    main()
